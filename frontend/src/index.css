@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ═══════════════════════════════════════════════
+     Stitch Design System: "The Sentinel's Lens"
+     Deep Space spectrum + Electric accents
+     ═══════════════════════════════════════════════ */
+
+  /* Surface hierarchy (dark → light = deeper → raised) */
+  --color-bg: #10141a;
+  --color-surface: #181c22;
+  --color-surface-hover: #1e2228;
+  --color-surface-active: #262a31;
+  --color-surface-elevated: #262a31;
+  --color-surface-bright: #353940;
+  --color-border: rgba(68, 71, 77, 0.15);
+  --color-border-subtle: rgba(68, 71, 77, 0.10);
+
+  /* Text */
+  --color-text: #e4e6ea;
+  --color-text-dim: #8b8f96;
+  --color-text-muted: #5c6068;
+
+  /* Primary — Cyan / Teal */
+  --color-primary: #00daf3;
+  --color-primary-dim: #008fa0;
+  --color-primary-glow: rgba(0, 218, 243, 0.10);
+
+  /* Severity */
+  --color-critical: #ff6b6b;
+  --color-critical-bg: rgba(255, 107, 107, 0.08);
+  --color-high: #ffb4ab;
+  --color-high-bg: rgba(255, 180, 171, 0.08);
+  --color-medium: #ffd666;
+  --color-medium-bg: rgba(255, 214, 102, 0.08);
+  --color-low: #40e56c;
+  --color-low-bg: rgba(64, 229, 108, 0.08);
+
+  /* Status */
+  --color-success: #40e56c;
+  --color-warning: #ffb4a2;
+  --color-info: #00daf3;
+  --color-error: #ff6b6b;
+
+  /* Shadows — Electric Shadow (glow, not drop) */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow-primary: 0 0 20px rgba(0, 218, 243, 0.10);
+  --shadow-glow-critical: 0 0 20px rgba(255, 107, 107, 0.15);
+  --shadow-glow-high: 0 0 20px rgba(255, 180, 171, 0.12);
+  --shadow-glow-low: 0 0 20px rgba(64, 229, 108, 0.10);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Spacing */
+  --space-card: 1.25rem;
+  --space-section: 1.5rem;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* ═══════════════════════════════════════════════
+   Global styles
+   ═══════════════════════════════════════════════ */
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display headings — Space Grotesk */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Monospace for data/metrics */
+.font-mono {
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════════════
+   Dark scrollbar
+   ═══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-bright); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ═══════════════════════════════════════════════
+   Stitch "No-Line" Rule — Ghost borders only
+   ═══════════════════════════════════════════════ */
+.ghost-border {
+  border: 1px solid rgba(68, 71, 77, 0.15);
+}
+
+.ghost-border-bottom {
+  border-bottom: 1px solid rgba(68, 71, 77, 0.15);
+}
+
+/* ═══════════════════════════════════════════════
+   Glass morphism for modals/overlays
+   ═══════════════════════════════════════════════ */
+.glass {
+  background: rgba(38, 42, 49, 0.60);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ═══════════════════════════════════════════════
+   Gradient CTA buttons
+   ═══════════════════════════════════════════════ */
+.btn-primary-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
+  color: #10141a;
+  font-weight: 600;
+  border: none;
+  transition: all var(--transition-fast);
+}
+.btn-primary-gradient:hover {
+  box-shadow: 0 0 16px rgba(0, 218, 243, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════
+   Pulse glow for critical status
+   ═══════════════════════════════════════════════ */
+.pulse-critical {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}
+
+.pulse-dot-critical {
+  background: var(--color-critical);
+  box-shadow: 0 0 6px var(--color-critical);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.pulse-dot-success {
+  background: var(--color-success);
+  box-shadow: 0 0 6px var(--color-success);
+}
+
+.pulse-dot-warning {
+  background: var(--color-warning);
+  box-shadow: 0 0 4px var(--color-warning);
+}
+
+/* ═══════════════════════════════════════════════
+   Metric number styling
+   ═══════════════════════════════════════════════ */
+.metric-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-dim);
+}
+
+/* ═══════════════════════════════════════════════
+   Data table — No dividers, tonal rows
+   ═══════════════════════════════════════════════ */
+.table-sentinel thead th {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border: none;
+}
+
+.table-sentinel tbody tr {
+  transition: background var(--transition-fast);
+  border: none;
+}
+
+.table-sentinel tbody tr:nth-child(even) {
+  background: var(--color-surface);
+}
+
+.table-sentinel tbody tr:hover {
+  background: var(--color-surface-hover);
+}
+
+.table-sentinel tbody td {
+  padding: 0.75rem 1rem;
+  border: none;
+  font-size: 0.8125rem;
+}
+
+/* ═══════════════════════════════════════════════
+   Keyframes
+   ═══════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 2000px; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-hover) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out;
+}
+
+/* OpenStreetMap tiles are light: invert them to match the dark theme */
+.dark-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9);
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(16, 19, 26, 0.7);
+  color: var(--color-text-muted);
+  font-size: 9px;
+}

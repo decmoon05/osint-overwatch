@@ -1,0 +1,52 @@
+[
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "www.example.ac.kr",
+    "name_value": "www.example.ac.kr",
+    "serial_number": "03a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+    "not_before": "2024-01-15T00:00:00",
+    "not_after": "2024-04-15T00:00:00",
+    "entry_timestamp": "2024-01-15T12:00:00"
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "*.example.ac.kr",
+    "name_value": "*.example.ac.kr\nlib.example.ac.kr\nportal.example.ac.kr",
+    "serial_number": "04b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8",
+    "not_before": "2024-02-01T00:00:00",
+    "not_after": "2024-05-01T00:00:00",
+    "entry_timestamp": "2024-02-01T10:30:00"
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "dev.example.ac.kr",
+    "name_value": "dev.example.ac.kr\nstaging.dev.example.ac.kr",
+    "serial_number": "05c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+    "not_before": "2024-03-01T00:00:00",
+    "not_after": "2024-06-01T00:00:00",
+    "entry_timestamp": "2024-03-01T08:15:00"
+  },
+  {
+    "issuer_ca_id": 999,
+    "issuer_name": "C=KR, O=KISA, CN=KISA Root CA",
+    "common_name": "mail.example.ac.kr",
+    "name_value": "mail.example.ac.kr",
+    "serial_number": "06d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+    "not_before": "2024-01-01T00:00:00",
+    "not_after": "2025-01-01T00:00:00",
+    "entry_timestamp": "2024-01-01T00:00:00"
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "evil.example.com",
+    "name_value": "evil.example.com\nnotexample.ac.kr.evil.com",
+    "serial_number": "07e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+    "not_before": "2024-01-01T00:00:00",
+    "not_after": "2025-01-01T00:00:00",
+    "entry_timestamp": "2024-01-01T00:00:00"
+  }
+]
